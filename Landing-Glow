@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOW — Joyas con luz para todos tus planes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+        /* --- CONFIGURACIÓN DE COLORES OFICIALES GLOW --- */
+        :root {
+            /* Base Neutra */
+            --bg-main: #FFFDF8;
+            --bg-soft: #F8F3EC;
+            --gray-light: #E8E8E8;
+            --text-gray: #6E6E6E;
+            --text-dark: #1F1F1F;
+            
+            /* Colores GLOW */
+            --coral-glow: #FF8A7A;
+            --rosa-glow: #F7A8C5;
+            --lila-glow: #C9B8FF;
+            --aqua-glow: #8DE3E1;
+            --azul-med: #7EB7FF;
+            
+            /* Degradado Principal */
+            --gradient-glow: linear-gradient(90deg, #FF8A7A, #F7A8C5, #C9B8FF, #8DE3E1, #7EB7FF);
+            
+            /* Fuentes & Motion */
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition-editorial: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- TOP BRANDING BAR (GRADIENTE) --- */
+        .top-glow-bar {
+            height: 4px;
+            background: var(--gradient-glow);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 101;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 4px;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255, 253, 248, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(31, 31, 31, 0.05);
+            transition: var(--transition-editorial);
+        }
+
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-icons i {
+            cursor: pointer;
+            transition: var(--transition-editorial);
+        }
+        
+        .nav-icons i:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- HERO OPTION A: LIFESTYLE FULLSCREEN VIDEO --- */
+        .hero-video-section {
+            height: 85vh;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(31,31,31,0.2) 0%, rgba(31,31,31,0.4) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: #FFFDF8;
+            padding: 0 24px;
+            max-width: 800px;
+        }
+
+        .hero-content .mini-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            font-weight: 400;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            color: #F8F3EC;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 16px 36px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            border-radius: 0px; /* Estilo netamente editorial/recto */
+            transition: var(--transition-editorial);
+        }
+
+        .btn-glow-primary {
+            background-color: #FFFDF8;
+            color: var(--text-dark);
+            border: 1px solid #FFFDF8;
+        }
+
+        .btn-glow-primary:hover {
+            background-color: transparent;
+            color: #FFFDF8;
+            transform: translateY(-2px);
+        }
+
+        .btn-glow-secondary {
+            background-color: transparent;
+            color: #FFFDF8;
+            border: 1px solid #FFFDF8;
+        }
+
+        .btn-glow-secondary:hover {
+            background-color: #FFFDF8;
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- CATEGORIES: ENORME 2 COLUMNS GRID --- */
+        .categories-section {
+            padding: 16px;
+            background-color: var(--bg-main);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .category-card {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-editorial);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .category-info {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            z-index: 2;
+            color: #FFFDF8;
+        }
+
+        .category-info h3 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .category-link {
+            color: #FFFDF8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-link::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background-color: #FFFDF8;
+            display: inline-block;
+            transition: var(--transition-editorial);
+        }
+
+        .category-card:hover .category-link::after {
+            width: 50px;
+        }
+
+        /* --- NOVEDADES: FOTOS GRANDES + HOVER MODEL --- */
+        .products-section {
+            padding: 120px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 40px 24px;
+        }
+
+        @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 135%; /* Formato vertical puramente editorial */
+            overflow: hidden;
+            background-color: var(--bg-soft);
+            margin-bottom: 20px;
+        }
+
+        .img-product {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .img-hover {
+            opacity: 0;
+        }
+
+        .product-card:hover .img-hover {
+            opacity: 1;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background-color: var(--bg-main);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .product-details h4 {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .product-details .price {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .product-details .category-name {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        /* --- LOOKS EDITORIAL BANNER --- */
+        .editorial-look-section {
+            width: 100%;
+            height: 90vh;
+            position: relative;
+            background-color: var(--bg-soft);
+            display: flex;
+            align-items: center;
+        }
+
+        .editorial-wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) {
+            .editorial-wrapper {
+                grid-template-columns: 1.2fr 1fr;
+            }
+        }
+
+        .editorial-bg-img {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        @media (min-width: 768px) {
+            .editorial-bg-img {
+                width: 55%;
+            }
+        }
+
+        .editorial-box {
+            background-color: var(--bg-main);
+            padding: 60px;
+            max-width: 550px;
+            box-shadow: 20px 20px 0px var(--bg-soft);
+        }
+
+        .editorial-box span {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            color: var(--coral-glow);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .editorial-box h3 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .editorial-box p {
+            color: var(--text-gray);
+            margin-bottom: 32px;
+        }
+
+        /* --- INSTAGRAM / COMMUNITY VIBE --- */
+        .community-section {
+            padding: 120px 40px;
+            text-align: center;
+            background-color: var(--bg-soft);
+        }
+
+        .community-section h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .community-section p {
+            color: var(--text-gray);
+            margin-bottom: 48px;
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .instagram-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .insta-card {
+            position: relative;
+            padding-top: 100%;
+            overflow: hidden;
+        }
+
+        .insta-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-editorial);
+        }
+
+        .insta-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--bg-main);
+            padding: 80px 40px;
+        }
+
+        .footer-grid {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr repeat(3, 1fr);
+            }
+        }
+
+        .footer-brand h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: var(--gray-light);
+            max-width: 320px;
+        }
+
+        .footer-links h5 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-glow-bar"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">GLOW</a>
+            <nav>
+                <ul>
+                    <li><a href="#novedades">Novedades</a></li>
+                    <li><a href="#categorias">Colecciones</a></li>
+                    <li><a href="#editorial">Universo GLOW</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <i data-lucide="search" size="20"></i>
+                <i data-lucide="user" size="20"></i>
+                <i data-lucide="shopping-bag" size="20"></i>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin-top: 74px;">
+        
+        <section class="hero-video-section">
+            <video class="video-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=80">
+                <source src="https://player.vimeo.com/external/459389137.hd.mp4?s=87af39d05d045d947f6df6e8e8156db6f958864d&profile_id=170&oauth2_token_id=57447761" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="mini-logo">GLOW</span>
+                <h1>Joyas con luz para todos tus planes</h1>
+                <p>Piezas frescas, visuales y fáciles de llevar del día a la noche.</p>
+                <div class="hero-buttons">
+                    <a href="#novedades" class="btn btn-glow-primary">Ver novedades</a>
+                    <a href="#categorias" class="btn btn-glow-secondary">Comprar colección</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="categorias" class="categories-section">
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" alt="Collares GLOW">
+                    <div class="category-info">
+                        <h3>Collares</h3>
+                        <a href="#" class="category-link">Explorar</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80" alt="Pendientes GLOW">
+                    <div class="category-info">
+                        <h3>Pendientes</h3>
+                        <a href="#" class="category-link">Explorar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="novedades" class="products-section">
+            <div class="section-header">
+                <div>
+                    <h2 style="font-weight: 500;">Nuestras Novedades</h2>
+                    <p style="color: var(--text-gray); margin-top: 8px;">Diseño cosmopolita hecho para usar hoy mismo.</p>
+                </div>
+                <a href="#" style="color: var(--text-dark); font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.05em; text-decoration: none; border-bottom: 2px solid var(--text-dark); padding-bottom: 4px;">Ver todo</a>
+            </div>
+
+            <div class="products-grid">
+                <a href="#" class="product-card">
+                    <div class="image-container">
+                        <span class="product-tag">Best Seller</span>
+                        <img class="img-product" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Producto base">
+                        <img class="img-product img-hover" src="https://images.unsplash.com/photo-1543294001-f7cbfe92237e?auto=format&fit=crop&w=600&q=80" alt="Modelo usando producto">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <h4
